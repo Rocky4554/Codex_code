@@ -166,8 +166,8 @@ public class GeminiClient {
             body.put("system_instruction", Map.of("parts", List.of(Map.of("text", systemInstruction))));
         }
         body.put("contents", contents);
-        // Allow richer explanations/reviews during streaming while keeping latency reasonable.
-        body.put("generationConfig", Map.of("temperature", 0.3, "maxOutputTokens", 1500));
+        // 1500 truncated full solutions mid-code-block (and thinking models spend part of the budget).
+        body.put("generationConfig", Map.of("temperature", 0.3, "maxOutputTokens", 8192));
 
         String json;
         try {
